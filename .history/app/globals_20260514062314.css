@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* UNIVERS FONT */
+@font-face {
+  font-family: "Univers";
+
+  src: url("/font/univers.otf") format("opentype");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ROOT */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* THEME */
+@theme inline {
+  --color-background: var(--background);
+
+  --color-foreground: var(--foreground);
+
+  --font-sans: "Univers", Arial, Helvetica, sans-serif;
+
+  --font-mono: var(--font-geist-mono);
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* GLOBAL */
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--foreground);
+
+  font-family: "Univers", Arial, Helvetica, sans-serif;
+}
+
+/* MAIN */
+main {
+  min-height: 100vh;
+}
+
+/* BADGE GRID */
+.badge-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 9.44cm);
+
+  justify-content: center;
+
+  align-items: start;
+
+  gap: 0.4cm;
+}
+
+/* BADGE CARD */
+.badge-card {
+  width: 9.44cm;
+  height: 5.7cm;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: white;
+
+  border-radius: 4px;
+
+  border: 1px solid #e5e5e5;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* PRINT SETTINGS */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+
+    background: white !important;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    zoom: 1;
+  }
+
+  main {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* HIDE CONTROLS */
+  input,
+  button {
+    display: none !important;
+  }
+
+  /* KEEP TITLE */
+  h1 {
+    display: block !important;
+  }
+
+  /* PRINT GRID */
+  .badge-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(2, 9.44cm) !important;
+
+    justify-content: center !important;
+
+    align-items: start !important;
+
+    gap: 0.35cm !important;
+  }
+
+  /* PRINT BADGES */
+  .badge-card {
+    width: 9.44cm !important;
+    height: 4.5cm !important;
+
+    overflow: hidden !important;
+
+    box-shadow: none !important;
+
+    border: 1px solid #dcdcdc !important;
+
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}

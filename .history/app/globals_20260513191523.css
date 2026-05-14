@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* UNIVERS FONT */
+@font-face {
+  font-family: "Univers";
+
+  src: url("/font/univers.otf") format("opentype");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+
+  --color-foreground: var(--foreground);
+
+  --font-sans: "Univers", Arial, Helvetica, sans-serif;
+
+  --font-mono: var(--font-geist-mono);
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* GLOBAL */
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--foreground);
+
+  font-family: "Univers", Arial, Helvetica, sans-serif;
+}
+
+/* BADGE GRID */
+.badge-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 300px);
+
+  justify-content: center;
+
+  align-items: start;
+
+  gap: 16px;
+}
+
+/* BADGE CARD */
+.badge-card {
+  width: 300px;
+  height: 180px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: white;
+
+  border-radius: 4px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* PRINT SETTINGS */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+
+    background: white !important;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* HIDE CONTROLS */
+  input,
+  button {
+    display: none !important;
+  }
+
+  /* KEEP TITLE */
+  h1 {
+    display: block !important;
+  }
+
+  /* PRINT GRID */
+  .badge-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(2, 300px) !important;
+
+    justify-content: center !important;
+
+    align-items: start !important;
+
+    gap: 10px !important;
+  }
+
+  /* PRINT BADGES */
+  .badge-card {
+    width: 300px !important;
+    height: 180px !important;
+
+    overflow: hidden !important;
+
+    box-shadow: none !important;
+
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}

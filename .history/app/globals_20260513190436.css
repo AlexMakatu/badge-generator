@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* PRINT SETTINGS */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  h1,
+  input,
+  button {
+    display: none !important;
+  }
+
+  .grid {
+    gap: 12px !important;
+  }
+
+  .badge-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .badge-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 300px) !important;
+    gap: 10px !important;
+    justify-content: center !important;
+    align-items: start !important;
+  }
+
+  .badge-card {
+    width: 300px !important;
+    height: 180px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+}
