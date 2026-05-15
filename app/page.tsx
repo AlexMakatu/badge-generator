@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import QRCode from "react-qr-code";
-import * as XLSX from "xlsx";
+import { useSession, signIn, signOut } from "next-auth/react";
 
 type Guest = {
   guestId: string;
@@ -12,6 +12,8 @@ type Guest = {
 };
 
 export default function Home() {
+  const { data: session, status } = useSession();
+
   const [guests, setGuests] = useState<Guest[]>([]);
 
   // LIVE SETTINGS
@@ -39,46 +41,73 @@ export default function Home() {
   };
 
   // HANDLE EXCEL UPLOAD
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleFileUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    try {
+      const file = event.target.files?.[0];
 
-    if (!file) return;
+      if (!file) return;
 
-    const reader = new FileReader();
+      // OPTIONAL FRONTEND SIZE CHECK
+      if (file.size > 5 * 1024 * 1024) {
+        alert("File too large");
+        return;
+      }
 
-    reader.onload = (e) => {
-      const data = e.target?.result;
+      const formData = new FormData();
 
-      if (!data) return;
+      formData.append("file", file);
 
-      const workbook = XLSX.read(data, {
-        type: "binary",
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
       });
 
-      const sheetName = workbook.SheetNames[0];
+      const data = await response.json();
 
-      const worksheet = workbook.Sheets[sheetName];
+      if (!response.ok) {
+        alert(data.error || "Upload failed");
+        return;
+      }
 
-      const jsonData = XLSX.utils.sheet_to_json<any>(worksheet);
+      setGuests(data.guests);
+    } catch (error) {
+      console.error(error);
 
-      const formattedGuests: Guest[] = jsonData.map((row) => ({
-        guestId: String(row.guestId ?? row.GuestId ?? row["Guest ID"] ?? ""),
-
-        name: String(row.name ?? row.Name ?? ""),
-
-        company: String(row.company ?? row.Company ?? ""),
-      }));
-
-      setGuests(formattedGuests);
-    };
-
-    reader.readAsBinaryString(file);
+      alert("Something went wrong");
+    }
   };
 
   // PRINT PDF
   const handlePrint = () => {
     window.print();
   };
+
+  // AUTH LOADING
+  if (status === "loading") {
+    return null;
+  }
+
+  // LOGIN WALL
+  if (!session) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-gray-200">
+        <div className="bg-white p-10 rounded-2xl shadow-xl text-center">
+          <h1 className="text-4xl font-bold mb-4">Guest Badge Generator</h1>
+
+          <p className="text-gray-600 mb-6">Sign in to continue</p>
+
+          <button
+            onClick={() => signIn("google")}
+            className="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition"
+          >
+            Sign in with Google
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="bg-gray-200 min-h-screen p-8 print:bg-white print:p-0">
@@ -104,6 +133,12 @@ export default function Home() {
           className="bg-blue-600 disabled:bg-gray-400 text-white px-6 py-4 rounded shadow hover:bg-blue-700 transition"
         >
           Download PDF
+        </button>
+        <button
+          onClick={() => signOut()}
+          className="bg-red-600 text-white px-6 py-4 rounded shadow hover:bg-red-700 transition"
+        >
+          Logout
         </button>
       </div>
 
