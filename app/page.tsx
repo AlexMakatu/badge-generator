@@ -16,14 +16,14 @@ export default function Home() {
 
   const [guests, setGuests] = useState<Guest[]>([]);
 
-  // LIVE SETTINGS
+  // SETTINGS
   const [settings, setSettings] = useState({
     badgeWidth: "9cm",
     badgeHeight: "6cm",
 
     footerHeight: "1.35cm",
 
-    qrSize: 46,
+    qrSize: 80,
 
     nameTop: "1.9cm",
     companyTop: "3.1cm",
@@ -32,7 +32,7 @@ export default function Home() {
     companyFontSize: "15px",
   });
 
-  // HANDLE SETTINGS
+  // UPDATE SETTINGS
   const updateSetting = (key: string, value: string | number) => {
     setSettings((prev) => ({
       ...prev,
@@ -49,7 +49,7 @@ export default function Home() {
 
       if (!file) return;
 
-      // OPTIONAL FRONTEND SIZE CHECK
+      // FILE SIZE CHECK
       if (file.size > 5 * 1024 * 1024) {
         alert("File too large");
         return;
@@ -71,6 +71,8 @@ export default function Home() {
         return;
       }
 
+      console.log("UPLOAD DATA:", data.guests);
+
       setGuests(data.guests);
     } catch (error) {
       console.error(error);
@@ -79,24 +81,28 @@ export default function Home() {
     }
   };
 
-  // PRINT PDF
+  // PRINT
   const handlePrint = () => {
     window.print();
   };
 
-  // AUTH LOADING
+  // LOADING
   if (status === "loading") {
     return null;
   }
 
-  // LOGIN WALL
+  // LOGIN
   if (!session) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-200">
         <div className="bg-white p-10 rounded-2xl shadow-xl text-center">
-          <h1 className="text-4xl font-bold mb-4">Guest Badge Generator</h1>
+          <h1 className="text-4xl font-bold mb-4">
+            Guest Badge Generator
+          </h1>
 
-          <p className="text-gray-600 mb-6">Sign in to continue</p>
+          <p className="text-gray-600 mb-6">
+            Sign in to continue
+          </p>
 
           <button
             onClick={() => signIn("google")}
@@ -134,6 +140,8 @@ export default function Home() {
         >
           Download PDF
         </button>
+
+        {/* LOGOUT */}
         <button
           onClick={() => signOut()}
           className="bg-red-600 text-white px-6 py-4 rounded shadow hover:bg-red-700 transition"
@@ -142,29 +150,40 @@ export default function Home() {
         </button>
       </div>
 
-      {/* SETTINGS PANEL */}
+      {/* SETTINGS */}
       <div className="print:hidden bg-white rounded-xl shadow p-6 mb-8 max-w-6xl mx-auto">
-        <h2 className="text-2xl font-bold mb-6">Badge Settings</h2>
+        <h2 className="text-2xl font-bold mb-6">
+          Badge Settings
+        </h2>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+
           {/* BADGE WIDTH */}
           <div>
-            <label className="block text-sm font-bold mb-2">Badge Width</label>
+            <label className="block text-sm font-bold mb-2">
+              Badge Width
+            </label>
 
             <input
               value={settings.badgeWidth}
-              onChange={(e) => updateSetting("badgeWidth", e.target.value)}
+              onChange={(e) =>
+                updateSetting("badgeWidth", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
 
           {/* BADGE HEIGHT */}
           <div>
-            <label className="block text-sm font-bold mb-2">Badge Height</label>
+            <label className="block text-sm font-bold mb-2">
+              Badge Height
+            </label>
 
             <input
               value={settings.badgeHeight}
-              onChange={(e) => updateSetting("badgeHeight", e.target.value)}
+              onChange={(e) =>
+                updateSetting("badgeHeight", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
@@ -177,19 +196,25 @@ export default function Home() {
 
             <input
               value={settings.footerHeight}
-              onChange={(e) => updateSetting("footerHeight", e.target.value)}
+              onChange={(e) =>
+                updateSetting("footerHeight", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
 
           {/* QR SIZE */}
           <div>
-            <label className="block text-sm font-bold mb-2">QR Size</label>
+            <label className="block text-sm font-bold mb-2">
+              QR Size
+            </label>
 
             <input
               type="number"
               value={settings.qrSize}
-              onChange={(e) => updateSetting("qrSize", Number(e.target.value))}
+              onChange={(e) =>
+                updateSetting("qrSize", Number(e.target.value))
+              }
               className="w-full border rounded p-2"
             />
           </div>
@@ -202,7 +227,9 @@ export default function Home() {
 
             <input
               value={settings.nameTop}
-              onChange={(e) => updateSetting("nameTop", e.target.value)}
+              onChange={(e) =>
+                updateSetting("nameTop", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
@@ -215,7 +242,9 @@ export default function Home() {
 
             <input
               value={settings.companyTop}
-              onChange={(e) => updateSetting("companyTop", e.target.value)}
+              onChange={(e) =>
+                updateSetting("companyTop", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
@@ -228,7 +257,9 @@ export default function Home() {
 
             <input
               value={settings.nameFontSize}
-              onChange={(e) => updateSetting("nameFontSize", e.target.value)}
+              onChange={(e) =>
+                updateSetting("nameFontSize", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
@@ -241,7 +272,9 @@ export default function Home() {
 
             <input
               value={settings.companyFontSize}
-              onChange={(e) => updateSetting("companyFontSize", e.target.value)}
+              onChange={(e) =>
+                updateSetting("companyFontSize", e.target.value)
+              }
               className="w-full border rounded p-2"
             />
           </div>
@@ -250,74 +283,122 @@ export default function Home() {
 
       {/* BADGE GRID */}
       <div className="badge-grid">
-        {guests.map((guest, index) => (
-          <div
-            key={index}
-            className="badge-card relative bg-white border shadow-md overflow-hidden"
-            style={{
-              width: settings.badgeWidth,
-              height: settings.badgeHeight,
-            }}
-          >
-            {/* QR */}
-            <div className="absolute top-4 left-4 z-20">
-              <QRCode value={guest.guestId} size={settings.qrSize} />
-            </div>
+        {guests.map((guest, index) => {
 
-            {/* NAME */}
+          // SAFE QR VALUE
+          const qrValue =
+            guest.guestId &&
+            String(guest.guestId).trim() !== ""
+              ? String(guest.guestId)
+              : `MISSING_ID_${index}`;
+
+          return (
             <div
-              className="absolute left-0 w-full px-4 z-20"
+              key={index}
+              className="badge-card relative bg-white border shadow-md overflow-hidden"
               style={{
-                top: settings.nameTop,
+                width: settings.badgeWidth,
+                height: settings.badgeHeight,
               }}
             >
-              <h2
-                className="text-center text-black leading-tight"
+              {/* QR CODE */}
+              <div className="absolute top-4 left-4 z-20 bg-white p-1 rounded">
+                <QRCode
+                  value={qrValue}
+                  size={settings.qrSize}
+                  level="H"
+                />
+              </div>
+
+              {/* DEBUG ID */}
+              <div className="absolute top-[105px] left-4 text-[9px] text-gray-400 z-20">
+                {qrValue}
+              </div>
+
+              {/* NAME */}
+              <div
+                className="absolute left-0 w-full px-4 z-20"
                 style={{
-                  fontSize: settings.nameFontSize,
-                  fontWeight: 500,
+                  top: settings.nameTop,
                 }}
               >
-                {guest.name}
-              </h2>
-            </div>
+                <h2
+                  className="text-center text-black leading-tight"
+                  style={{
+                    fontSize: settings.nameFontSize,
+                    fontWeight: 500,
+                  }}
+                >
+                  {guest.name || "NO NAME"}
+                </h2>
+              </div>
 
-            {/* COMPANY */}
-            <div
-              className="absolute left-0 w-full px-4 z-20"
-              style={{
-                top: settings.companyTop,
-              }}
-            >
-              <p
-                className="text-center text-black"
+              {/* COMPANY */}
+              <div
+                className="absolute left-0 w-full px-4 z-20"
                 style={{
-                  fontSize: settings.companyFontSize,
-                  fontWeight: 700,
+                  top: settings.companyTop,
                 }}
               >
-                {guest.company}
-              </p>
-            </div>
+                <p
+                  className="text-center text-black"
+                  style={{
+                    fontSize: settings.companyFontSize,
+                    fontWeight: 700,
+                  }}
+                >
+                  {guest.company || "NO COMPANY"}
+                </p>
+              </div>
 
-            {/* FOOTER */}
-            <div
-              className="absolute bottom-0 left-0 w-full z-10"
-              style={{
-                height: settings.footerHeight,
-              }}
-            >
-              <Image
-                src="/badge-footer.png"
-                alt="Badge Footer"
-                fill
-                priority
-                className="object-cover"
-              />
+              {/* FOOTER */}
+              <div
+                className="absolute bottom-0 left-0 w-full z-10"
+                style={{
+                  height: settings.footerHeight,
+                }}
+              >
+                <Image
+                  src="/badge-footer.png"
+                  alt="Badge Footer"
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
+
+      {/* PRINT CSS */}
+      <style jsx global>{`
+        @media print {
+          body {
+            margin: 0;
+            padding: 0;
+          }
+
+          .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6mm;
+            padding: 6mm;
+          }
+
+          .badge-card {
+            page-break-inside: avoid;
+            break-inside: avoid;
+          }
+        }
+
+        .badge-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+          gap: 20px;
+          justify-items: center;
+        }
+      `}</style>
     </main>
   );
 }
